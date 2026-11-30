@@ -115,6 +115,7 @@
     <Compile Include="GlobalUsings.cs" />
     <Compile Include="Models\Roles.cs" />
     <Compile Include="Models\UserRoles.cs" />
+    <Compile Include="Components\WhatsNewTemplates.cs" />
     <Compile Include="YafDnnWhatsNew.ascx.cs">
       <DependentUpon>YafDnnWhatsNew.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -315,7 +316,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="SonarAnalyzer.CSharp">
-      <Version>10.36.0.15337</Version>
+      <Version>10.37.0.15768</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
