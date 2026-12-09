@@ -165,6 +165,12 @@
               <name>OEmbed.Core.dll</name>
             </assembly>
             <assembly>
+              <name>System.Text.Json.dll</name>
+            </assembly>
+            <assembly>
+              <name>System.Text.Encodings.Web.dll</name>
+            </assembly>
+            <assembly>
               <name>Owin.dll</name>
             </assembly>
 	          <assembly>

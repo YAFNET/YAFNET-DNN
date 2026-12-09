@@ -202,6 +202,9 @@
       <LibaryFiles Include="$(MSBuildProjectDirectory)\bin\Newtonsoft.Json.Bson.dll" />
       <LibaryFiles Include="$(MSBuildProjectDirectory)\bin\Owin.dll" />
       <LibaryFiles Include="$(MSBuildProjectDirectory)\bin\OEmbed.Core.dll" />
+      <!-- OEmbed.Core 2.1.0 reads the answers of the oEmbed providers with System.Text.Json 11 (media BB code) -->
+      <LibaryFiles Include="$(MSBuildProjectDirectory)\bin\System.Text.Json.dll" />
+      <LibaryFiles Include="$(MSBuildProjectDirectory)\bin\System.Text.Encodings.Web.dll" />
       <LibaryFiles Include="$(MSBuildProjectDirectory)\..\yafsrc\YetAnotherForum.NET\bin\StackTraceBeautify.dll" />
       <LibaryFiles Include="$(MSBuildProjectDirectory)\..\yafsrc\YetAnotherForum.NET\bin\ServiceStack.OrmLite.dll" />
       <LibaryFiles Include="$(MSBuildProjectDirectory)\..\yafsrc\YetAnotherForum.NET\bin\ServiceStack.OrmLite.SqlServer.dll" />
