@@ -1,6 +1,6 @@
 <dotnetnuke type="Package" version="5.0">
   <packages>
-    <package name="YetAnotherForumDotNet" type="Module" version="03.219.006147">
+    <package name="YetAnotherForumDotNet" type="Module" version="03.220.006148">
       <friendlyName>YAF.NET Forums</friendlyName>
       <description>
         &lt;strong&gt;YetAnotherForum.NET&lt;/strong&gt; as DNN Module. Yet Another Forum.NET (YAF) is an open source ASP.NET forum system.&lt;br /&gt;
@@ -80,7 +80,7 @@
 				  03.23.006131,
 				  03.24.006132,
 				  03.25.006133,03.26.006134,03.27.006135,03.28.006136,03.29.006137,03.21.006138,03.211.006139,03.212.006140,03.213.006141,03.214.006142,03.215.006143,
-				  03.216.006144,03.217.006145,03.218.006146,03.219.006147
+				  03.216.006144,03.217.006145,03.218.006146,03.219.006147,03.220.006148
 			  </upgradeVersionsList>
             </attributes>
           </eventMessage>
@@ -540,7 +540,7 @@
         </component>
       </components>
     </package>
-    <package name="YAF.WhatsNew" type="Module" version="03.219.006147">
+    <package name="YAF.WhatsNew" type="Module" version="03.220.006148">
       <friendlyName>YAF.NET Forums What's New</friendlyName>
       <description>
         &lt;p&gt;This Module displays the Latest Posts from a  &lt;strong&gt;YetAnotherForum.NET&lt;/strong&gt; Module. Based on the Current Users Authorization Level. You can define Which Forum should be used, and how many Posts should be displayed.
@@ -606,7 +606,7 @@
 						03.19.006121,03.19.006122,03.19.006123,03.19.006124,03.19.006125,03.19.006126,03.19.006127,
 						03.20.006128,03.21.006129,03.22.006130,03.23.006131,03.24.006132,
 						03.25.006133,03.26.006134,03.27.006135,03.28.006136,03.29.006137,03.21.006138,03.211.006139,03.212.006140,03.213.006141,03.214.006142,03.215.006143,
-						03.216.006144,03.217.006145,03.218.006146,03.219.006147
+						03.216.006144,03.217.006145,03.218.006146,03.219.006147,03.220.006148
 					</upgradeVersionsList>
 		        </attributes>
 	        </eventMessage>
@@ -646,7 +646,7 @@
         </component>
       </components>
     </package>
-    <package name="bootstrap-bundle" type="JavaScript_Library" version="05.39.106147">
+    <package name="bootstrap-bundle" type="JavaScript_Library" version="05.39.106148">
       <friendlyName>Bootstrap v5.3.9 JavaScript Bundle (width Popper.js)</friendlyName>
       <description>
         <![CDATA[Sleek, intuitive, and powerful front-end framework for faster and easier web development.]]>

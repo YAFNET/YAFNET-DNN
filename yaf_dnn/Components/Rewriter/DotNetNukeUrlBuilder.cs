@@ -125,7 +125,7 @@ public class DotNetNukeUrlBuilder : BaseUrlBuilder
 
             if (baseUrlMask.EndsWith("/"))
             {
-                baseUrlMask = baseUrlMask.Remove(baseUrlMask.Length - 1);
+                baseUrlMask = baseUrlMask[..^1];
             }
 
             return
@@ -173,7 +173,7 @@ public class DotNetNukeUrlBuilder : BaseUrlBuilder
 
                             if (topicName.EndsWith("-"))
                             {
-                                topicName = topicName.Remove(topicName.Length - 1, 1);
+                                topicName = topicName[..^1];
                             }
 
                             boardNameOrPageName = topicName;
@@ -188,7 +188,7 @@ public class DotNetNukeUrlBuilder : BaseUrlBuilder
 
                                 if (topicName.EndsWith("-"))
                                 {
-                                    topicName = topicName.Remove(topicName.Length - 1, 1);
+                                    topicName = topicName[..^1];
                                 }
                             }
                             catch (Exception)
@@ -249,7 +249,7 @@ public class DotNetNukeUrlBuilder : BaseUrlBuilder
 
         if (finalUrl.EndsWith("/"))
         {
-            finalUrl = finalUrl.Remove(finalUrl.Length - 1);
+            finalUrl = finalUrl[..^1];
         }
 
         finalUrl = finalUrl.Replace("/%20/", "-");
