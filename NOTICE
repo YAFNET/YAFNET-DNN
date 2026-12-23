@@ -1,0 +1,11 @@
+YAF.NET for the DNN Platform
+Copyright (C) 2003-2005 Bjørnar Henden
+Copyright (C) 2006-2013 Jaben Cargman
+Copyright (C) 2014-2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+YAF.NET for the DNN Platform is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+The installation package contains YAF.NET 3.x. The third-party components that are
+part of YAF.NET are listed in its NOTICE file (NOTICE-YAF.NET.txt in the package):
+https://github.com/YAFNET/YAFNET/blob/netfx/NOTICE

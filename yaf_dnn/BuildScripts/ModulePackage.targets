@@ -233,6 +233,9 @@
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\License.html" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\ReadMe.html" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\yaf.svg" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
+    <!-- .txt: DNN only accepts packages with files of the allowed extensions -->
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\NOTICE" DestinationFiles="$(MSBuildProjectDirectory)\Package\NOTICE.txt" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\YAFNET\NOTICE" DestinationFiles="$(MSBuildProjectDirectory)\Package\NOTICE-YAF.NET.txt" Condition="Exists('$(MSBuildProjectDirectory)\..\YAFNET\NOTICE')" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\02.30.005901.txt" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\03.14.006108.txt" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Installation\03.29.006137.txt" DestinationFolder="$(MSBuildProjectDirectory)\Package"/>
@@ -302,6 +305,9 @@
     <!-- create the SOURCE RESOURCES.ZIP file -->
     <Copy SourceFiles="@(yafsrcInclude)" DestinationFolder="$(MSBuildProjectDirectory)\Package\yafsrc\%(RecursiveDir)" />
     <Copy SourceFiles="@(yaf_dnnInclude)" DestinationFolder="$(MSBuildProjectDirectory)\Package\yaf_dnn\%(RecursiveDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\LICENSE.md" DestinationFiles="$(MSBuildProjectDirectory)\Package\LICENSE.md" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\NOTICE" DestinationFiles="$(MSBuildProjectDirectory)\Package\NOTICE.txt" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\YAFNET\NOTICE" DestinationFiles="$(MSBuildProjectDirectory)\Package\NOTICE-YAF.NET.txt" Condition="Exists('$(MSBuildProjectDirectory)\..\YAFNET\NOTICE')" />
 
     <CreateItem Include="$(MSBuildProjectDirectory)\Package\**\*.*">
       <Output TaskParameter="Include" ItemName="OutputSource" />
