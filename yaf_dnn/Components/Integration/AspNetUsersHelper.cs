@@ -1015,8 +1015,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                 // -- count total
                 var countTotalExpression = db.From<User>();
 
-                expression.Join<AspNetUsers>((u, a) => a.Id == u.ProviderUserKey)
-                    .Join<Rank>((u, r) => r.ID == u.RankID);
+                expression.Join<Rank>((u, r) => r.ID == u.RankID);
 
                 countTotalExpression.Where(whereCriteria);
 
@@ -1083,8 +1082,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                 var countTotalQuery = countTotalExpression
                     .SelectCount(countTotalExpression.Column<User>(x => x.ID));
 
-                expression.Select<User, AspNetUsers, Rank>(
-                    (u, a, r) => new {
+                expression.Select<User, Rank>(
+                    (u, r) => new {
                         UserID = u.ID,
                         u.Name,
                         u.DisplayName,
