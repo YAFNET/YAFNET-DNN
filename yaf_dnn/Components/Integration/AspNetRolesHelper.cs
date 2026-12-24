@@ -205,22 +205,12 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     /// </returns>
     public List<AspNetUsers> GetUsersInRole(string roleName)
     {
-        var role = this.Get<IAspNetRoleManager>().FindByName(roleName);
-
-        var users = this.GetRepository<AspNetUserRoles>().Get(r => r.RoleId == role.Id);
-
-        var userList = new List<AspNetUsers>();
-
-        this.Get<IAspNetUsersHelper>().Users.ForEach(
-            user =>
-                {
-                    if (users.Exists(u => u.UserId == user.Id))
-                    {
-                        userList.Add(user);
-                    }
-                });
-
-        return userList;
+        return
+        [
+            .. RoleController.Instance
+                .GetUsersByRole(PortalController.Instance.GetCurrentSettings().PortalId, roleName)
+                .Select(user => user.ToAspNetUsers())
+        ];
     }
 
     /// <summary>

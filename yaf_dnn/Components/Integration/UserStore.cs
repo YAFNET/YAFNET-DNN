@@ -405,16 +405,27 @@ public class UserStore(IServiceLocator serviceLocator) : IUserLoginStore<AspNetU
     /// </returns>
     public virtual Task RemoveFromRoleAsync(AspNetUsers user, string roleName)
     {
-        var role = this.GetRepository<AspNetRoles>().GetSingle(r => r.Name == roleName);
+        var portalSettings = PortalController.Instance.GetCurrentSettings();
 
-        if (role == null)
+        var role = RoleController.Instance.GetRoleByName(portalSettings.PortalId, roleName);
+
+        if (role is null || !this.CanChangeMembers(role, portalSettings))
         {
             return Task.FromResult(0);
         }
 
-        var result = this.GetRepository<AspNetUserRoles>().Delete(r => r.UserId == user.Id && r.RoleId == role.Id);
-        this.UpdateUser(user).Wait();
-        return Task.FromResult(result);
+        // cancel = true removes the user from the role
+        RoleController.Instance.UpdateUserRole(
+            portalSettings.PortalId,
+            user.Id.ToType<int>(),
+            role.RoleID,
+            RoleStatus.Approved,
+            false,
+            true);
+
+        this.UpdateUser(user);
+
+        return Task.FromResult(0);
     }
 
     /// <summary>
