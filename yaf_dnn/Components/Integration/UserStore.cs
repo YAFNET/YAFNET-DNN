@@ -24,6 +24,9 @@ namespace YAF.DotNetNuke.Components.Integration;
 using System.Collections.Generic;
 using System.Security.Claims;
 
+using global::DotNetNuke.Abstractions.Portals;
+using global::DotNetNuke.Common.Utilities;
+
 /// <summary>
 /// The user store.
 /// </summary>
@@ -312,16 +315,25 @@ public class UserStore(IServiceLocator serviceLocator) : IUserLoginStore<AspNetU
     /// </returns>
     public virtual Task AddToRoleAsync(AspNetUsers user, string roleName)
     {
-        var role = this.GetRepository<Roles>().GetSingle(r => r.Name == roleName);
+        var portalSettings = PortalController.Instance.GetCurrentSettings();
 
-        if (role is null)
+        var role = RoleController.Instance.GetRoleByName(portalSettings.PortalId, roleName);
+
+        if (role is null || !this.CanChangeMembers(role, portalSettings))
         {
             return Task.FromResult(0);
         }
 
-        var newUserRole = new UserRoles { RoleID = role.Id, UserID = user.Id.ToType<int>() };
+        // DNN writes the row, and clears its cached roles of the user
+        RoleController.Instance.AddUserRole(
+            portalSettings.PortalId,
+            user.Id.ToType<int>(),
+            role.RoleID,
+            RoleStatus.Approved,
+            false,
+            Null.NullDate,
+            Null.NullDate);
 
-        this.GetRepository<UserRoles>().Insert(newUserRole, false);
         this.UpdateUser(user);
 
         return Task.FromResult(0);
@@ -341,7 +353,11 @@ public class UserStore(IServiceLocator serviceLocator) : IUserLoginStore<AspNetU
         var roles = this.GetRepository<UserRoles>().Get(r => r.UserID == user.Id.ToType<int>()).Select(r => r.RoleID)
             .ToArray();
 
-        var roleNames = this.GetRepository<Roles>().Get(r => roles.Contains(r.Id)).Select(r => r.Name).ToList();
+        // each portal has its own roles, the names (e.g. Administrators) are the same
+        var portalId = PortalController.Instance.GetCurrentSettings().PortalId;
+
+        var roleNames = this.GetRepository<Roles>().Get(r => r.PortalID == portalId && roles.Contains(r.Id))
+            .Select(r => r.Name).ToList();
 
         return Task.FromResult<IList<string>>(roleNames);
     }
@@ -360,7 +376,9 @@ public class UserStore(IServiceLocator serviceLocator) : IUserLoginStore<AspNetU
     /// </returns>
     public virtual Task<bool> IsInRoleAsync(AspNetUsers user, string roleName)
     {
-        var role = this.GetRepository<Roles>().GetSingle(r => r.Name == roleName);
+        var portalId = PortalController.Instance.GetCurrentSettings().PortalId;
+
+        var role = this.GetRepository<Roles>().GetSingle(r => r.PortalID == portalId && r.Name == roleName);
 
         var isInRole = false;
 
@@ -764,6 +782,40 @@ public class UserStore(IServiceLocator serviceLocator) : IUserLoginStore<AspNetU
     {
         user.LockoutEndDateUtc = lockoutEnd.UtcDateTime;
         return this.UpdateUser(user);
+    }
+
+    /// <summary>
+    /// Checks if the current user can add users to a role, or remove them. A forum admin can edit the roles of a user in
+    /// the forum, but only an administrator of the portal can change who the administrators of the portal are.
+    /// </summary>
+    /// <param name="role">
+    /// The DNN role.
+    /// </param>
+    /// <param name="portalSettings">
+    /// The settings of the current portal.
+    /// </param>
+    /// <returns>
+    /// Returns if the members of the role can be changed.
+    /// </returns>
+    private bool CanChangeMembers(RoleInfo role, IPortalSettings portalSettings)
+    {
+        if (role.RoleID != portalSettings.AdministratorRoleId)
+        {
+            return true;
+        }
+
+        var currentUser = UserController.Instance.GetCurrentUserInfo();
+
+        if (currentUser is not null && (currentUser.IsSuperUser || currentUser.IsInRole(role.RoleName)))
+        {
+            return true;
+        }
+
+        this.Get<ILoggerService>().Warn(
+            "The members of the DNN role '{0}' were not changed, the current user is no administrator of the portal.",
+            role.RoleName);
+
+        return false;
     }
 
     /// <summary>

@@ -59,7 +59,13 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
         var roles = BoardContext.Current.GetRepository<UserRoles>().Get(r => r.UserID == user.Id.ToType<int>())
             .Select(r => r.RoleID).ToArray();
 
-        var roleNames = BoardContext.Current.GetRepository<Roles>().GetAll().Where(r => roles.Contains(r.Id))
+        // each portal has its own roles, the names (e.g. Administrators) are the same; the scheduled import of the
+        // users has no current portal
+        var portalId = PortalController.Instance.GetCurrentSettings()?.PortalId;
+
+        var roleNames = BoardContext.Current.GetRepository<Roles>()
+            .Get(r => roles.Contains(r.Id))
+            .Where(r => portalId is null || r.PortalID == portalId)
             .Select(r => r.Name).ToList();
 
         return Task.FromResult<IList<string>>(roleNames).Result;

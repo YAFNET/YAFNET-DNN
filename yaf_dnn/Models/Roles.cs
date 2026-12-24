@@ -33,6 +33,11 @@ public class Roles : IEntity
     public int Id { get; set; }
 
     /// <summary>
+    /// Gets or sets the ID of the portal the role belongs to (null = a role of all portals)
+    /// </summary>
+    public int? PortalID { get; set; }
+
+    /// <summary>
     /// Gets or sets the Role name
     /// </summary>
     [Alias("RoleName")]
