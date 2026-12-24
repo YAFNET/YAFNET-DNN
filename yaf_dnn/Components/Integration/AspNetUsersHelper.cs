@@ -959,6 +959,11 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         var user = this.GetRepository<User>().DbAccess
             .Execute(db => db.SelectMulti<User, Rank, VAccess>(expression).ToTuples()).FirstOrDefault();
 
+        if (user is null)
+        {
+            return null;
+        }
+
         var aspUser = ValidationHelper.IsNumeric(user.Item1.ProviderUserKey)
                           ? UserController.Instance.GetUserById(
                               PortalController.Instance.GetCurrentSettings().PortalId,
@@ -967,7 +972,15 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                               PortalController.Instance.GetCurrentSettings().PortalId,
                               user.Item1.Email);
 
-        return Tuple.Create(user.Item1, aspUser.ToAspNetUsers(), user.Item2, user.Item3);
+        // the guest user and users that were deleted in DNN have no DNN user
+        var aspNetUser = aspUser.ToAspNetUsers() ?? new AspNetUsers
+                                                        {
+                                                            Id = user.Item1.ProviderUserKey,
+                                                            UserName = user.Item1.Name,
+                                                            Email = user.Item1.Email
+                                                        };
+
+        return Tuple.Create(user.Item1, aspNetUser, user.Item2, user.Item3);
     }
 
     /// <summary>

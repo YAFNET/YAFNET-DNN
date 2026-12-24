@@ -33,10 +33,15 @@ public static class AspNetUsersExtensions
     /// The user info.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The <see cref="AspNetUsers"/>, or null if there is no DNN user.
     /// </returns>
     public static AspNetUsers ToAspNetUsers(this UserInfo userInfo)
     {
+        if (userInfo is null)
+        {
+            return null;
+        }
+
         var user = new AspNetUsers
                        {
                            Id = userInfo.UserID.ToString(),
