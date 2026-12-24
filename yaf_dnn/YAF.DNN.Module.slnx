@@ -14,21 +14,6 @@
       <BuildType Solution="STATIC_ONLY NO_EXPRESSIONS|*" Project="Release" />
     </Project>
   </Folder>
-  <Folder Name="/Third-Party Libs/" />
-  <Folder Name="/Third-Party Libs/ServiceStack/">
-    <Project Path="../yafsrc/ServiceStack/ServiceStack.OrmLite.SqlServer/ServiceStack.OrmLite.SqlServer.csproj">
-      <BuildType Solution="Deploy|*" Project="Debug" />
-      <BuildType Solution="MonoTouch|*" Project="Debug" />
-      <BuildType Solution="Package|*" Project="Release" />
-      <BuildType Solution="STATIC_ONLY NO_EXPRESSIONS|*" Project="Debug" />
-    </Project>
-    <Project Path="../yafsrc/ServiceStack/ServiceStack.OrmLite/ServiceStack.OrmLite.csproj">
-      <BuildType Solution="Deploy|*" Project="Debug" />
-      <BuildType Solution="MonoTouch|*" Project="Debug" />
-      <BuildType Solution="Package|*" Project="Release" />
-      <BuildType Solution="STATIC_ONLY NO_EXPRESSIONS|*" Project="Debug" />
-    </Project>
-  </Folder>
   <Folder Name="/YAF_source/">
     <Project Path="../yafsrc/YAF.Configuration/YAF.Configuration.csproj">
       <BuildType Solution="Deploy|*" Project="Debug" />

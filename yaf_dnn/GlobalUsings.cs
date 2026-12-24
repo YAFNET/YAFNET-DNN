@@ -28,9 +28,6 @@ global using global::DotNetNuke.Web.Api;
 global using Microsoft.AspNet.Identity;
 global using Microsoft.Extensions.DependencyInjection;
 
-global using ServiceStack.DataAnnotations;
-global using ServiceStack.Model;
-
 global using YAF.Configuration;
 global using YAF.Core.Context;
 global using YAF.Core.Data;
@@ -43,6 +40,8 @@ global using YAF.DotNetNuke.Components.Controllers;
 global using YAF.DotNetNuke.Components.Utils;
 global using YAF.DotNetNuke.Extensions;
 global using YAF.DotNetNuke.Models;
+global using YAF.Orm;
+global using YAF.Orm.Attributes;
 global using YAF.Types.Attributes;
 global using YAF.Types.Constants;
 global using YAF.Types.Extensions;

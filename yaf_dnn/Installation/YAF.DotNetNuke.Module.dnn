@@ -105,10 +105,10 @@
               <name>Autofac.dll</name>
             </assembly>
             <assembly>
-              <name>ServiceStack.OrmLite.dll</name>
+              <name>YAF.Orm.dll</name>
             </assembly>
             <assembly>
-              <name>ServiceStack.OrmLite.SqlServer.dll</name>
+              <name>YAF.Orm.SqlServer.dll</name>
             </assembly>
             <assembly>
               <name>System.Buffers.dll</name>
@@ -201,6 +201,18 @@
               <name>FarsiLibrary.Utils.dll</name>
             </assembly>
           </assemblies>
+        </component>
+        <component type="Cleanup" version="03.222.006150">
+          <files>
+            <file>
+              <path>bin</path>
+              <name>ServiceStack.OrmLite.dll</name>
+            </file>
+            <file>
+              <path>bin</path>
+              <name>ServiceStack.OrmLite.SqlServer.dll</name>
+            </file>
+          </files>
         </component>
         <component type="Cleanup" version="03.218.006146">
           <files>

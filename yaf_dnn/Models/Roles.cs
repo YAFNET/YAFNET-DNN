@@ -24,7 +24,7 @@ namespace YAF.DotNetNuke.Models;
 /// <summary>
 /// The asp net roles.
 /// </summary>
-public class Roles : IEntity, IHasId<int>
+public class Roles : IEntity
 {
     /// <summary>
     /// Gets or sets the Role ID

@@ -180,10 +180,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\yafsrc\ServiceStack\ServiceStack.OrmLite\ServiceStack.OrmLite.csproj">
-      <Project>{116a0c30-1c80-4b90-aac0-23f15c839f4d}</Project>
-      <Name>ServiceStack.OrmLite</Name>
-    </ProjectReference>
     <ProjectReference Include="..\yafsrc\YAF.Configuration\YAF.Configuration.csproj">
       <Project>{e0360673-49cb-4e81-aed7-312f21ae8951}</Project>
       <Name>YAF.Configuration</Name>
@@ -319,6 +315,9 @@
       <Version>10.38.0.16364</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="YAFNET.Orm">
+      <Version>1.0.0</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup />
