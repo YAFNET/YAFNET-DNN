@@ -1211,6 +1211,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     }
 
                     // Remove Guests
+                    countTotalExpression.And<User>(u => (u.Flags & 4) != 4);
+
                     expression.And<User>(u => (u.Flags & 4) != 4);
 
                     // filter by posts
