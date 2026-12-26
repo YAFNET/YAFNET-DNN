@@ -226,3 +226,9 @@ pip-log.txt
 .mr.developer.cfg
 yaf_dnn/packages/Dnn.Platform.8.0.0/Dnn.Platform.8.0.0.nupkg
 yaf_dnn/errors.txt
+yaf_dnn/YAF.DNN.Module.sln.GhostDoc.xml
+yaf_dnn/web.config
+yaf_dnn/web.Debug.config
+yaf_dnn/web.Deploy.config
+yaf_dnn/web.Package.config
+yaf_dnn/web.Release.config
