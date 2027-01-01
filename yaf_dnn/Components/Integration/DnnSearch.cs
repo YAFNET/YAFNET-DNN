@@ -50,6 +50,12 @@ public class DnnSearch : ISearch, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
+    /// Gets a value indicating whether the search index exists. The index is created and managed by DNN, the search
+    /// index task must not create it again.
+    /// </summary>
+    public bool IndexExists => true;
+
+    /// <summary>
     /// Commits the changes of the DNN search index.
     /// </summary>
     public void Optimize()
