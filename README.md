@@ -16,14 +16,14 @@ This is the DNN Module Version of YetAnotherForum.NET which runs YAF inside a Mo
 
 ### Screen Shots
 
-![mainscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/main.webp)
+![mainscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/netfx/screenshots/main.webp)
 
-![forumsscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/forum.webp)
+![forumsscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/netfx/screenshots/forum.webp)
 
-![topicsscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/topic.webp)
+![topicsscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/netfx/screenshots/topic.webp)
 
 Admin Control Panel
-![adminpanel](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/admin.webp)
+![adminpanel](https://raw.githubusercontent.com/YAFNET/YAFNET/netfx/screenshots/admin.webp)
 
 There is also a Second Child Module the *YAF.NET Forums What's New* Module which shows The Latest Posts in a List
 ![whatsnew](https://raw.githubusercontent.com/YAFNET/YAFNET-DNN/master/WhatsNew.png)
